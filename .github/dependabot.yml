@@ -8,4 +8,15 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      angular:
+        patterns:
+          - "@angular/*"
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=6.1"]
+      - dependency-name: "jasmine-core"
+        versions: [">=6.0.0"]
+      - dependency-name: "@types/jasmine"
+        versions: [">=6.0.0"]
       

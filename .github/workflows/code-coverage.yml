@@ -1,15 +1,31 @@
-  # name: Coverage Robot Action
-    # You may pin to the exact commit or the version.
-    # uses: coverage-robot/action@aa213eec98834151eb70a2c3e65c0e3676da80dc
-  - uses: coverage-robot/action@v1.0.13
-    with:
-    # Multi-line selection of coverage files to upload
-    files: 
-    # Tag to use for the coverage upload
-    tag: 
-    # The authentication token to validate authenticity of uploads
-    token: 
-    # Tag to use for the coverage upload
-    endpoint: # optional, default is https://api.coveragerobot.com/v1
-    # The GitHub token used to communicate with the Github API
-    github-token: # optional, default is ${{ github.token }}
+name: Code coverage
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watch=false --browsers=ChromeHeadless --code-coverage
+      - id: coverage-token
+        run: |
+          if [ -n "$COVERAGE_ROBOT_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          COVERAGE_ROBOT_TOKEN: ${{ secrets.COVERAGE_ROBOT_TOKEN }}
+      - uses: coverage-robot/action@v1.0.13
+        if: steps.coverage-token.outputs.available == 'true'
+        with:
+          files: coverage/lcov.info
+          tag: ${{ github.sha }}
+          token: ${{ secrets.COVERAGE_ROBOT_TOKEN }}
+          github-token: ${{ github.token }}
