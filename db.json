@@ -1,21 +1,4 @@
 {
-  "posts": [
-    {
-      "id": 1,
-      "title": "json-server",
-      "author": "typicode"
-    }
-  ],
-  "comments": [
-    {
-      "id": 1,
-      "body": "some comment",
-      "postId": 1
-    }
-  ],
-  "profile": {
-    "name": "typicode"
-  },
   "employees": [
     {
       "firstName": "Lisa",
@@ -23,7 +6,7 @@
       "email": "lgorewit@gmail.com",
       "dob": "1989-08-28T07:00:00.000Z",
       "gender": "female",
-      "education": "Intermediate",
+      "education": "High School Diploma",
       "company": "LBNL",
       "experience": 15,
       "compensation": 120000,
@@ -35,7 +18,7 @@
       "email": "jdecker1@gmail.com",
       "dob": "1970-11-05T08:00:00.000Z",
       "gender": "male",
-      "education": "Graduate",
+      "education": "College Degree",
       "company": "CVS",
       "experience": 35,
       "compensation": 22225000,
@@ -47,7 +30,7 @@
       "email": "sibrahimi@gmail.com",
       "dob": "1993-06-10T07:00:00.000Z",
       "gender": "male",
-      "education": "Diploma",
+      "education": "High School Diploma",
       "company": "LifeHouse",
       "experience": 8,
       "compensation": 45000,
@@ -59,23 +42,11 @@
       "email": "manuelmic@gmail.com",
       "dob": "1993-12-06T08:00:00.000Z",
       "gender": "male",
-      "education": "Matric",
+      "education": "High School Diploma",
       "company": "Manuel Micu's Cleaning & Hauling",
       "experience": 12,
       "compensation": 750000,
       "id": 5
-    },
-    {
-      "firstName": "Joseph",
-      "lastName": "Decker",
-      "email": "lgorewit@gmail.com",
-      "dob": "1960-11-05T08:00:00.000Z",
-      "gender": "male",
-      "education": "Graduate",
-      "company": "CVS Healthcare",
-      "experience": 40,
-      "compensation": 150000,
-      "id": 6
     }
   ]
 }

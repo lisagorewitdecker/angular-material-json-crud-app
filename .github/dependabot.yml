@@ -19,4 +19,6 @@ updates:
         versions: [">=6.0.0"]
       - dependency-name: "@types/jasmine"
         versions: [">=6.0.0"]
+      - dependency-name: "json-server"
+        versions: [">=1.0.0"]
       

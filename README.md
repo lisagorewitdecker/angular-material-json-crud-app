@@ -3,14 +3,13 @@
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.0.1 and [JSON Server](https://www.npmjs.com/package/json-server).
 
 ## Development server
-Please install node_modules by using the CLI in your project by typing in `npm install` or, `npm i`.
-Also you will need to ensure that you have navigated into the main folder of your project with the CLI or terminal inside the project to ensure that you install JSON Server by entering `npm i json-server` into the CLI while inside your project. To ensure that Angular Material is installed, next type `ng add @angular/material` into the project via your CLI.
+Install the project dependencies from the project folder with `npm install`.
 
-You will then need to open two terminals or CLI windows one to run the serverless JSON database file named db.json. In one terminal or session of CLI you must again be inside the main project folder. Type in the commad `npm install -g json-server` to ensure that the JSON Server is fully installed then type in the next command `json-server --watch db.json` this will spin up the serverless JSON database. You will be given a link of the resources to view you may open this link in a new window if prefered (http://localhost:3000/employees) you will then be able too see all entries for this project.
+Run the API from the project folder with `npm run api`. It serves the employee records at `http://localhost:3000/employees` and assigns each new employee the lowest unused positive numeric ID, reusing deleted IDs to keep the sequence continuous. Do not start a separate globally installed JSON Server; its default ID behavior may use random text IDs.
 
-In the second CLI terminal window within your project's main folder run the command `ng serve` to see the project at (http://localhost:4200/). The application will automatically reload if you change any of the source files. You will also get a link to see the data that JSON is using in the background you have entered.
+In a second terminal, run `npm start` to open the app at `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
-Please note that both terminals or instantiations of JSON Serverless database and the Angular CLI must remain open while working on this project so that you can CREATE, READ, UPDATE or DELETE items within your project.
+Keep both the API and Angular development server running while using the app to create, read, update, or delete employees.
 
 ## Code scaffolding
 
